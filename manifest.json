@@ -14,11 +14,18 @@
       "matches": ["*://*.youtube.com/*"],
       "js": ["content.js"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["mediasession.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "browser_specific_settings": {
     "gecko": {
       "id": "youtube-mpris-fix@lurkandloiter",
+      "strict_min_version": "128.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
