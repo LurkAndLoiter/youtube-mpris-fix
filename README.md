@@ -18,13 +18,17 @@ Tested on:
 
 ## The Problem
 
-YouTube is a Single-Page Application (SPA) that loads new videos dynamically without a full page refresh. Because of this, MPRIS often does not detect video changes and metadata updates. This also fixes firefox based browser position incrementing when paused.
+YouTube is a Single-Page Application (SPA) that loads new videos dynamically without a full page refresh. Because of this, MPRIS often does not detect video changes and metadata updates. This also fixes firefox based browser position incrementing when paused and preview videos changing the play/pause handlers.
 
 ## Our Solution's Approach
 
 *Seeking updates MPRIS.*
 
 On first frame loaded or PlaybackState 'play' we forcibly seek to the current position.
+
+*Play/pause targets the real video.*
+
+Override `mediaSession.setActionHandler` which rejects preview videos.
 
 ---
 
